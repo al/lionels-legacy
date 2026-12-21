@@ -46,13 +46,11 @@ export const scrollBehavior = function (to, _from, savedPosition) {
 // The 404 page that GitHub Pages serves for an unknown path saves that path and loads the site's
 // root, which then routes to it.
 export const restoreRedirectPath = (router) => {
-  router.beforeEach((_to, _from, next) => {
+  router.beforeEach(() => {
     const redirectPath = sessionStorage.getItem('redirectPath')
     if (redirectPath) {
       sessionStorage.removeItem('redirectPath')
-      next(redirectPath)
-    } else {
-      next()
+      return redirectPath
     }
   })
 }

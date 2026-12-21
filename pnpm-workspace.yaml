@@ -1,5 +1,7 @@
 # pnpm asks before a dependency may run a build script or provide skills to AI agents.
 permissions:
-  # Ships skills for working with Unhead, which this project does not need.
+  # These ship skills for AI agents working with them, which this project does not need.
   '@unhead/vue':
+    skills: false
+  vue-router:
     skills: false
