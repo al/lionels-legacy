@@ -34,4 +34,5 @@ semi: false
 singleAttributePerLine: true
 singleQuote: true
 tabWidth: 2
+tailwindStylesheet: ./src/assets/stylesheets/index.css
 trailingComma: es5

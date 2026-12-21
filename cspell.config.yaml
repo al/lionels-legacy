@@ -13,25 +13,33 @@ ignorePaths:
 ignoreWords:
   - anticsrf
   - argjson
+  - commitlint
   - commitlintrc
   - creativecommons
   - elif
   - esac
+  - esbuild
   - fontawesome
   - Fonticons
+  - gitmessage
   - Grantez
   - headlessui
   - inputmask
   - JSPCA
   - JSPCA's
+  - katex
   - lionels
   - lionelslegacyjersey
   - Lucida
   - Mansalva
+  - micromark
   - mktemp
+  - nojekyll
+  - pmpm
   - predeploy
   - Prerender
   - prerender
+  - prerendered
   - prerenderer
   - prerendering
   - realpath
@@ -40,6 +48,7 @@ ignoreWords:
   - svgrepo
   - Unhead
   - unhead
+  - vite
   - vueuse
   - waivable
   - webform

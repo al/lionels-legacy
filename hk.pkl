@@ -1,0 +1,89 @@
+amends "package://github.com/jdx/hk/releases/download/v2.18.0/hk@2.18.0#/Config.pkl"
+
+// Steps should never write to the working tree: they should only check and report on what is staged
+// or committed.
+//
+// hk has no mechanism for enforcing this, so we define a pair of custom steps and run them around
+// all other steps:
+//
+// - `snapshot_working_tree` records the state of the working tree before any other step runs.
+// - `nothing_written` compares the working tree to that record after the other steps have run, and
+//   fails if anything differs. Untracked files are compared too, so file creation by a step is also
+//   caught.
+//
+// When the check fails, files that hk stashed (those that had any unstaged changes) are restored to
+// their original state, but any other file the step wrote to or created is left as the step left
+// it. It is then the user's responsibility to discard those changes.
+//
+// To reiterate, it is a firm anti-pattern for steps to be capable of altering the working tree.
+// Just avoid it.
+//
+local snapshot_working_tree = new Step {
+  check = """
+    git status --porcelain --untracked-files=all >"$(git rev-parse --git-dir)/hk-worktree-status"
+    """
+  exclusive = true
+}
+
+local nothing_written = new Step {
+  check = """
+    status_file="$(git rev-parse --git-dir)/hk-worktree-status"
+    if ! git status --porcelain --untracked-files=all | diff "$status_file" -; then
+      echo "a step wrote to the working tree (see the lines marked >)"
+      exit 1
+    fi
+    rm -f "$status_file"
+    """
+  exclusive = true
+}
+
+hooks {
+  ["commit-msg"] {
+    steps {
+      ["commitlint"] {
+        check = "pnpm exec commitlint -V --edit {{commit_msg_file}}"
+      }
+    }
+  }
+  ["pre-commit"] {
+    fix = false
+    stash = "git"
+    steps {
+      ["snapshot"] = snapshot_working_tree
+      ["lint"] {
+        check = "mise run lint"
+      }
+      ["nothing-written"] = nothing_written
+    }
+  }
+  ["pre-push"] {
+    fix = false
+    stash = "git"
+    steps {
+      ["snapshot"] = snapshot_working_tree
+      // Refuses a push from a branch whose name breaks the rules in .branch-name-lint.json, which
+      // include pushing from main. It checks the branch that is checked out, which is the one being
+      // pushed in the usual case.
+      ["branch-name"] {
+        check = "pnpm exec branch-name-lint .branch-name-lint.json"
+      }
+      ["nothing-written"] = nothing_written
+    }
+  }
+  // When the commit template is already in use (source is empty or "template"), the .gitmessage
+  // comments are already visible. When a message is passed via -m (source is "message"), the
+  // template is unwanted. In all other cases (reword, amend, squash, edit + rebase --continue,
+  // etc.), append our .gitmessage template.
+  ["prepare-commit-msg"] {
+    steps {
+      ["template"] {
+        check = """
+          source='{{ source | default(value="") }}'
+          if [ -n "$source" ] && [ "$source" != message ] && [ "$source" != template ] && [ -f .gitmessage ]; then
+            cat .gitmessage >>'{{commit_msg_file}}'
+          fi
+          """
+      }
+    }
+  }
+}

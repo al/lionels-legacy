@@ -1,0 +1,40 @@
+name: CI
+
+on: push
+
+# A new push to a branch replaces the run of the one before it. Runs on main are left to finish.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+
+      - uses: jdx/mise-action@v2
+        with:
+          install_args: nodejs pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Lint
+        run: mise run lint
+
+      # On a branch, every commit that it adds to the default branch.
+      - name: Lint the branch's commit messages
+        if: github.ref_name != github.event.repository.default_branch
+        env:
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        run: pnpm exec commitlint --from "$(git merge-base "origin/$DEFAULT_BRANCH" HEAD)" --to HEAD --verbose
+
+      - name: Build
+        run: mise run build

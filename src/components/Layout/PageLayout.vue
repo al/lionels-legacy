@@ -2,7 +2,7 @@
   <div class="flex min-h-screen flex-col">
     <PageNavbar />
 
-    <RouterView class="flex-grow" />
+    <RouterView class="grow" />
 
     <PageFooter />
   </div>

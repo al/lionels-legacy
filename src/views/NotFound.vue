@@ -8,12 +8,12 @@
       </div>
       <div class="max-w-md text-center">
         <div class="font-dark text-5xl font-semibold">404</div>
-        <p class="my-10 text-2xl font-light leading-normal md:text-3xl">
+        <p class="my-10 text-2xl leading-normal font-light md:text-3xl md:leading-9">
           Sorry we couldn't find that page.
         </p>
 
         <a
-          class="inline rounded-lg border border-transparent bg-orange-600 px-4 py-2 text-sm font-medium leading-5 text-white shadow transition duration-200 hover:bg-orange-900 focus:shadow-outline focus:outline-none"
+          class="inline rounded-lg border border-transparent bg-orange-600 px-4 py-2 text-sm leading-5 font-medium text-white shadow-sm transition duration-200 hover:bg-orange-900 focus:shadow-outline focus:outline-hidden"
           href="/"
         >
           Back to homepage

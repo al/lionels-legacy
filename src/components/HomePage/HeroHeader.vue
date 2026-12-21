@@ -6,7 +6,7 @@
       src="@/assets/images/lionel-1.jpg"
     />
     <div class="relative w-full p-10 md:w-1/2 xl:w-1/3">
-      <div class="rounded-lg bg-gray-900 bg-opacity-70 p-10">
+      <div class="rounded-lg bg-gray-900/70 p-10">
         <h2
           class="mb-6 max-w-lg font-sans text-3xl font-bold tracking-tight text-white sm:text-4xl sm:leading-none"
         >

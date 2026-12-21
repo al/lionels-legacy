@@ -7,7 +7,7 @@
         <img
           class="absolute inset-1/2 h-full w-full -translate-x-1/2 -translate-y-1/2 object-cover"
           :alt="alt"
-          :src="getImageUrl()"
+          :src="src"
         />
       </div>
       <div
@@ -71,12 +71,10 @@
 </template>
 
 <script setup>
-const props = defineProps({
+defineProps({
   alt: { default: null, type: String },
   src: { required: true, type: String },
   text: { default: null, type: String },
   textClass: { default: null, type: String },
 })
-
-const getImageUrl = () => new URL(`../${props.src}`, import.meta.url).href
 </script>

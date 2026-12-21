@@ -1,15 +1,15 @@
 <template>
   <div
-    class="mx-auto px-4 pt-16 sm:max-w-xl md:max-w-full md:px-24 lg:max-w-screen-xl lg:px-8 lg:pt-20"
+    class="mx-auto px-4 pt-16 sm:max-w-xl md:max-w-full md:px-24 lg:max-w-(--breakpoint-xl) lg:px-8 lg:pt-20"
   >
     <div class="mb-10 max-w-xl sm:text-center md:mx-auto md:mb-12 lg:max-w-2xl">
       <h2
         id="the-law"
-        class="mb-6 max-w-full scroll-mt-[80px] text-3xl font-bold leading-none tracking-tight text-gray-800 sm:text-4xl md:mx-auto"
+        class="mb-6 max-w-full scroll-mt-[80px] text-3xl leading-none font-bold tracking-tight text-gray-800 sm:text-4xl sm:leading-10 md:mx-auto"
       >
         <span class="relative inline-block">
           <svg
-            class="absolute left-0 top-0 z-0 -ml-20 -mt-8 hidden w-32 text-blue-gray-100 sm:block lg:-ml-28 lg:-mt-10 lg:w-32"
+            class="absolute top-0 left-0 z-0 -mt-8 -ml-20 hidden w-32 text-blue-gray-100 sm:block lg:-mt-10 lg:-ml-28 lg:w-32"
             fill="currentColor"
             viewBox="0 0 52 24"
           >

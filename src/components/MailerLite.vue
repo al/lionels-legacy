@@ -12,9 +12,9 @@
         data-code=""
       >
         <div class="flex flex-col md:flex-row">
-          <div class="ml-validate-email ml-validate-required mb-3 flex-grow md:mb-0 md:mr-2">
+          <div class="ml-validate-email ml-validate-required mb-3 grow md:mr-2 md:mb-0">
             <input
-              class="h-12 w-full appearance-none rounded border border-gray-300 bg-white px-4 shadow-sm transition duration-200 focus:border-orange-600 focus:shadow-outline focus:outline-none"
+              class="h-12 w-full appearance-none rounded-sm border border-gray-300 bg-white px-4 shadow-xs transition duration-200 focus:border-orange-600 focus:shadow-outline focus:outline-hidden"
               autocomplete="email"
               name="fields[email]"
               placeholder="Email"
@@ -25,13 +25,13 @@
 
           <div class="primary inline-flex">
             <button
-              class="primary h-12 w-full items-center justify-center rounded bg-orange-600 px-6 font-medium tracking-wide text-white shadow-md transition duration-200 hover:bg-orange-900 focus:shadow-outline focus:outline-none"
+              class="primary h-12 w-full items-center justify-center rounded-sm bg-orange-600 px-6 font-medium tracking-wide text-white shadow-md transition duration-200 hover:bg-orange-900 focus:shadow-outline focus:outline-hidden"
               type="submit"
             >
               Subscribe
             </button>
             <button
-              class="loading primary hidden h-12 w-full items-center justify-center rounded bg-gray-500 px-6 font-medium tracking-wide text-white shadow-md"
+              class="loading primary hidden h-12 w-full items-center justify-center rounded-sm bg-gray-500 px-6 font-medium tracking-wide text-white shadow-md"
               disabled="disabled"
               type="button"
             >

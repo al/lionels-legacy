@@ -2,7 +2,7 @@
   <div class="mx-auto my-6 mb-10 max-w-xl px-4 sm:px-0 md:mb-12 lg:max-w-2xl lg:text-center">
     <h2
       id="spread-the-word"
-      class="mb-6 max-w-full scroll-mt-[80px] font-sans text-3xl font-bold leading-none tracking-tight text-gray-800 sm:text-4xl md:mx-auto"
+      class="mb-6 max-w-full scroll-mt-[80px] font-sans text-3xl leading-none font-bold tracking-tight text-gray-800 sm:text-4xl sm:leading-10 md:mx-auto"
     >
       Help Spread the Word
     </h2>

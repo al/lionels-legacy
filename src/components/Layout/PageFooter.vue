@@ -1,6 +1,8 @@
 <template>
   <footer class="bg-gray-900">
-    <div class="mx-auto px-4 pt-16 sm:max-w-xl md:max-w-full md:px-24 lg:max-w-screen-xl lg:px-8">
+    <div
+      class="mx-auto px-4 pt-16 sm:max-w-xl md:max-w-full md:px-24 lg:max-w-(--breakpoint-xl) lg:px-8"
+    >
       <div class="row-gap-10 mb-8 grid gap-8 lg:grid-cols-4">
         <div
           id="resources"
@@ -105,7 +107,7 @@
           <MailerLite :captcha="false" />
         </div>
       </div>
-      <div class="flex flex-col justify-between border-t border-gray-800 pb-10 pt-5 sm:flex-row">
+      <div class="flex flex-col justify-between border-t border-gray-800 pt-5 pb-10 sm:flex-row">
         <p class="text-sm text-gray-500">
           Made in Jersey
           <svg

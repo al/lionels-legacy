@@ -1,0 +1,12 @@
+overrides:
+  # micromark-extension-math, which @eslint/markdown uses, declares katex ^0.16, and every 0.16 has a
+  # prototype pollution advisory (GHSA-238p-pmpm-9mq7).
+  micromark-extension-math>katex: ^0.18.2
+
+# pnpm asks before a dependency may run a build script or provide skills to AI agents.
+permissions:
+  # These ship skills for AI agents working with them, which this project does not need.
+  '@unhead/vue':
+    skills: false
+  vue-router:
+    skills: false
