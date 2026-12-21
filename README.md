@@ -93,6 +93,10 @@ Each linter is also a task of its own, such as `mise run lint:js` or `mise run l
 - Formatting is checked by [Prettier](https://prettier.io/) (`lint:format`).
 - Spelling is checked by [CSpell](https://cspell.org/) (`lint:spelling`). It cannot fix anything by itself, but `mise run spelling:ignore` launches an [interactive script](sbin/cspell-i) that adds unrecognised words to the list of `ignoreWords` in [cspell.config.yaml](cspell.config.yaml).
 
+### Continuous Integration
+
+[The CI workflow](.github/workflows/ci.yml) runs on every push. It installs the pinned tools with mise, runs `mise run lint`, lints the commit messages a branch adds, and builds the site.
+
 ### Commits
 
 Commit messages must conform to the [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) specification, which [commitlint](https://commitlint.js.org/) enforces. The permitted types are defined in [.commitlintrc.yaml](.commitlintrc.yaml) and explained in the commit message template, [.gitmessage](.gitmessage).
