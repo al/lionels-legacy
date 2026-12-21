@@ -1,8 +1,8 @@
 import { includeIgnoreFile } from '@eslint/compat'
 import eslint from '@eslint/js'
+import markdown from '@eslint/markdown'
 import eslintConfigPrettier from 'eslint-config-prettier'
 import eslintPluginJson from 'eslint-plugin-json'
-import eslintPluginMarkdown from 'eslint-plugin-markdown'
 import eslintPluginVue from 'eslint-plugin-vue'
 import eslintPluginYaml from 'eslint-plugin-yml'
 import globals from 'globals'
@@ -44,13 +44,8 @@ export default [
   eslintConfigPrettier,
   eslintPluginJson.configs['recommended'],
   ...eslintPluginYaml.configs['flat/recommended'],
-  {
-    files: ['**/*.md'],
-    plugins: {
-      markdown: eslintPluginMarkdown,
-    },
-    processor: 'markdown/markdown',
-  },
+  // Lints the code blocks in Markdown files.
+  ...markdown.configs.processor,
   {
     files: ['**/*.md/*.js'],
     rules: {
