@@ -1,5 +1,5 @@
 <template>
-  <nav class="sticky inset-x-0 top-0 z-50 bg-orange-600/85 shadow backdrop-blur-sm">
+  <nav class="sticky inset-x-0 top-0 z-50 bg-orange-600/85 shadow-sm backdrop-blur-xs">
     <div
       id="global-nav"
       class="flex items-center justify-between p-6 lg:px-8"
@@ -22,7 +22,7 @@
         <RouterLink
           v-for="item in navigation"
           :key="item.name"
-          class="text-sm font-semibold leading-6 text-white hover:underline hover:underline-offset-4"
+          class="text-sm leading-6 font-semibold text-white hover:underline hover:underline-offset-4"
           :to="item.href"
         >
           {{ item.name }}
@@ -57,7 +57,7 @@
               <RouterLink
                 v-for="item in navigation"
                 :key="item.name"
-                class="-mx-3 block rounded-lg px-3 py-2 text-base font-semibold leading-7 text-orange-accent-400 transition-colors duration-200 hover:bg-gray-50 hover:text-orange-900"
+                class="-mx-3 block rounded-lg px-3 py-2 text-base leading-7 font-semibold text-orange-accent-400 transition-colors duration-200 hover:bg-gray-50 hover:text-orange-900"
                 :to="item.href"
               >
                 {{ item.name }}

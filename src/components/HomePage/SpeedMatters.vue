@@ -3,7 +3,7 @@
     id="speed-matters-container"
     class="relative mt-6 px-4 md:px-24 lg:px-8"
   >
-    <div class="mx-auto sm:max-w-xl md:max-w-full lg:max-w-screen-xl lg:px-8">
+    <div class="mx-auto sm:max-w-xl md:max-w-full lg:max-w-(--breakpoint-xl) lg:px-8">
       <div class="flex flex-col overflow-x-hidden sm:overflow-x-visible lg:flex-row">
         <div class="mb-10 w-full flex-1">
           <img
@@ -15,7 +15,7 @@
         <div class="z-10 mb-10 max-w-xl flex-1 md:mx-auto md:mb-12 lg:w-1/2 lg:max-w-2xl">
           <h2
             id="speed-matters"
-            class="my-6 max-w-full scroll-mt-[80px] font-sans text-3xl font-bold leading-none tracking-tight text-gray-800 sm:text-4xl md:mx-auto md:text-center"
+            class="my-6 max-w-full scroll-mt-[80px] font-sans text-3xl leading-none font-bold tracking-tight text-gray-800 sm:text-4xl sm:leading-10 md:mx-auto md:text-center"
           >
             Speed Matters
           </h2>
@@ -67,8 +67,8 @@
 </template>
 
 <style scoped>
-/* stylelint-disable-next-line media-query-no-invalid */
-@media screen(lg) {
+/* Tailwind's lg breakpoint. */
+@media (width >= 64rem) {
   #speed-matters-container {
     background:
       linear-gradient(

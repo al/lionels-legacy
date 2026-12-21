@@ -1,3 +1,4 @@
+import tailwindcss from '@tailwindcss/vite'
 import vue from '@vitejs/plugin-vue'
 import dotenv from 'dotenv-flow'
 import { fileURLToPath, URL } from 'node:url'
@@ -19,7 +20,7 @@ export default defineConfig({
     assetsInlineLimit: 0,
   },
   define: envVariables,
-  plugins: [vue(), vueDevTools()],
+  plugins: [tailwindcss(), vue(), vueDevTools()],
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url)),

@@ -4,7 +4,7 @@
   >
     <h2
       id="what-to-know"
-      class="my-6 max-w-full scroll-mt-[80px] font-sans text-3xl font-bold leading-none tracking-tight text-gray-800 sm:text-4xl md:mx-auto"
+      class="my-6 max-w-full scroll-mt-[80px] font-sans text-3xl leading-none font-bold tracking-tight text-gray-800 sm:text-4xl sm:leading-10 md:mx-auto"
     >
       If a vehicle you are driving hits a cat you must act
     </h2>
@@ -19,11 +19,11 @@
   </div>
 
   <h2
-    class="my-6 max-w-full flex-1 pb-4 text-center font-sans text-3xl font-bold leading-none tracking-tight text-gray-500 sm:text-4xl md:mx-auto md:flex-none"
+    class="my-6 max-w-full flex-1 pb-4 text-center font-sans text-3xl leading-none font-bold tracking-tight text-gray-500 sm:text-4xl sm:leading-10 md:mx-auto md:flex-none"
   >
     Do the right thing&hellip;
   </h2>
-  <div class="row-gap-10 mx-auto my-6 grid max-w-screen-lg gap-8 md:grid-cols-3 md:px-24">
+  <div class="row-gap-10 mx-auto my-6 grid max-w-(--breakpoint-lg) gap-8 md:grid-cols-3 md:px-24">
     <div class="flex max-w-md sm:flex-row">
       <div class="mr-4">
         <div class="mb-4 flex h-20 w-20 items-center justify-center rounded-full bg-indigo-50">
@@ -41,7 +41,7 @@
         </div>
       </div>
       <div>
-        <h6 class="mb-3 text-xl font-bold leading-5">Stop</h6>
+        <h6 class="mb-3 text-xl leading-5 font-bold">Stop</h6>
         <p class="mb-3 text-sm text-gray-800">Stop your vehicle as soon as it is safe to do so</p>
       </div>
     </div>
@@ -61,7 +61,7 @@
         </div>
       </div>
       <div>
-        <h6 class="mb-3 text-xl font-bold leading-5">Report</h6>
+        <h6 class="mb-3 text-xl leading-5 font-bold">Report</h6>
         <p class="mb-3 text-sm text-gray-800">
           Report the incident to the owner or call the
           <a
@@ -107,7 +107,7 @@
         </div>
       </div>
       <div>
-        <h6 class="mb-3 text-xl font-bold leading-5">Check</h6>
+        <h6 class="mb-3 text-xl leading-5 font-bold">Check</h6>
         <p class="mb-3 text-sm text-gray-800">
           If possible check on the condition of the animal and offer comfort and support where
           appropriate

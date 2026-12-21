@@ -1,34 +1,34 @@
 <template>
   <div class="relative my-6 px-4 md:px-24 lg:px-8">
     <img
-      class="absolute bottom-0 right-0 w-1/2 opacity-5"
+      class="absolute right-0 bottom-0 w-1/2 opacity-5"
       alt=""
       src="@/assets/images/paws.svg"
     />
 
-    <div class="mx-auto sm:max-w-xl md:max-w-full lg:max-w-screen-xl lg:px-8">
+    <div class="mx-auto sm:max-w-xl md:max-w-full lg:max-w-(--breakpoint-xl) lg:px-8">
       <div class="flex flex-col overflow-x-hidden sm:overflow-x-visible lg:flex-row">
         <div
-          class="relative -ml-10 mb-10 mt-6 min-h-[550px] w-full max-w-xl flex-1 sm:ml-0 md:mx-auto md:mb-12 md:overflow-visible lg:w-1/2 lg:min-w-[580px] lg:max-w-2xl"
+          class="relative mt-6 mb-10 -ml-10 min-h-[550px] w-full max-w-xl flex-1 sm:ml-0 md:mx-auto md:mb-12 md:overflow-visible lg:w-1/2 lg:max-w-2xl lg:min-w-[580px]"
         >
-          <div class="absolute left-8 top-3 w-64 rotate-12">
+          <div class="absolute top-3 left-8 w-64 rotate-12">
             <PolaroidImage
-              alt="Picture of Lionel"
               :src="lionel3"
+              alt="Picture of Lionel"
             />
           </div>
-          <div class="absolute left-[8rem] top-[14rem] w-64 -rotate-3">
+          <div class="absolute top-56 left-32 w-64 -rotate-3">
             <PolaroidImage
-              alt="Picture of Lionel"
               :src="lionel4"
+              alt="Picture of Lionel"
               text="May 2024"
               text-class="ml-[15%] rotate-2"
             />
           </div>
-          <div class="absolute left-[16rem] top-10 w-64 rotate-[-22deg]">
+          <div class="absolute top-10 left-64 w-64 rotate-[-22deg]">
             <PolaroidImage
-              alt="Picture of Lionel and Monty"
               :src="lionel2"
+              alt="Picture of Lionel and Monty"
               text="Lionel with Monty"
               text-class="-rotate-3"
             />
@@ -37,7 +37,7 @@
         <div class="z-10 mb-10 max-w-xl flex-1 md:mx-auto md:mb-12 lg:w-1/2 lg:max-w-2xl">
           <h2
             id="about-lionel"
-            class="my-6 max-w-full scroll-mt-[80px] font-sans text-3xl font-bold leading-none tracking-tight text-gray-800 sm:text-4xl md:mx-auto md:text-center"
+            class="my-6 max-w-full scroll-mt-[80px] font-sans text-3xl leading-none font-bold tracking-tight text-gray-800 sm:text-4xl sm:leading-10 md:mx-auto md:text-center"
           >
             About Lionel
           </h2>
