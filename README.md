@@ -26,6 +26,19 @@ git config --local include.path ../.gitconfig
 
 It sets the commit message template, and enables a personal `.gitignore.local` file, which is not version controlled.
 
+Install the [Git hooks](#git-hooks), once per clone:
+
+```sh
+hk install --mise
+```
+
+On Git 2.54 or later you can instead register them once per machine. They then run in any repository that has an `hk.pkl` and do nothing elsewhere:
+
+```sh
+hk install --global --mise
+mise use -g hk
+```
+
 #### Environment
 
 Ensure that any essential environment variables are defined (consult [.env.development](.env.development)).
@@ -76,7 +89,16 @@ Branch names are checked by [branch-name-lint](https://github.com/barzik/branch-
 
 ### Git Hooks
 
-Git hooks are managed by [Husky](https://typicode.github.io/husky/), and installed by `pnpm install`. [lint-staged](https://github.com/lint-staged/lint-staged) ensures that pre-commit checks (linting, formatting, and spell checking) are only run on staged files. The `commit-msg` hook validates the commit message, and the `pre-push` hook checks the branch name.
+Git hooks are managed by [hk](https://hk.jdx.dev/), which mise installs at the version pinned in [.tool-versions](.tool-versions), and are configured in [hk.pkl](hk.pkl).
+
+- The `pre-commit` and `pre-push` hooks stash unstaged changes and untracked files before they run, so that only what is being committed or pushed is checked, and restore them afterwards.
+- Hook steps check and report; they must not write to the working tree. Only `mise run lint:fix`, which you run yourself, changes files. hk does not guarantee this, so the hooks enforce it: if a step writes, the hook fails and lists the files. A file that had unstaged changes comes back from the stash as you left it. Any other file a step wrote to or created is left as the step left it, for you to discard.
+- Git runs hooks in a non-interactive shell, which does not read the profile where mise is usually activated. A hook launched from an editor's Git panel or an AI agent session may therefore not find the pinned tools. `--mise` addresses this by running each hook through `mise x`, which puts them on `PATH`.
+- The `pre-commit` hook runs the [linters](#linting), through `mise run lint`. The stash means they see exactly what is being committed.
+- The `commit-msg` hook validates the commit message, and prevents the commit if it is invalid.
+- The `prepare-commit-msg` hook appends the [.gitmessage](.gitmessage) template to the message when Git is not already showing it: on a reword, amend, squash and so on.
+- The `pre-push` hook checks the name of the branch being pushed, and refuses a push from `main`.
+- To skip the checks for one command, use Git's own `--no-verify`. `HK=0` disables every hk hook, and is for when hk cannot run at all.
 
 ## Troubleshooting
 

@@ -13,6 +13,7 @@ ignorePaths:
 ignoreWords:
   - anticsrf
   - argjson
+  - commitlint
   - commitlintrc
   - creativecommons
   - elif
