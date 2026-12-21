@@ -71,6 +71,14 @@ mise run preview  # Build the site for production and serve it locally.
 
 Push to the `main` branch to trigger a deployment to GitHub Pages via a [GitHub Actions workflow](.github/workflows/deploy.yml). It can also be run by hand from the Actions tab, for any branch, tag or commit.
 
+To build and publish from your own machine instead, with [gh-pages](https://github.com/tschaub/gh-pages):
+
+```sh
+mise run deploy
+```
+
+It builds with your local environment files, not the repository's secrets, so check that `VITE_GTM_ID` is set as it should be. It publishes whatever is checked out, committed or not.
+
 ### Linting
 
 ```sh

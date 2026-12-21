@@ -8,6 +8,13 @@
 description = "Build, minify and prerender the site for production, into dist/"
 run = "pnpm exec vite-ssg build"
 
+# CI deploys every push to main, so this is for when that is not available. --nojekyll matches what
+# the workflow publishes.
+[tasks.deploy]
+depends = ["build"]
+description = "Build the site and publish it to GitHub Pages from this machine"
+run = "pnpm exec gh-pages --dist dist --nojekyll --message \"Deploy $(git rev-parse --short HEAD)\""
+
 [tasks.dev]
 description = "Serve the site for development, with hot reloading"
 run = "pnpm exec vite"
