@@ -6,6 +6,7 @@ import eslintPluginJson from 'eslint-plugin-json'
 import eslintPluginVue from 'eslint-plugin-vue'
 import eslintPluginYaml from 'eslint-plugin-yml'
 import globals from 'globals'
+import { existsSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -17,12 +18,19 @@ import { fileURLToPath } from 'node:url'
  * to prevent the `ignores` from working. This logic simply strips out all properties other than
  * `ignores`, which seems to work.
  *
- * It also handles the conversion of the supplied argument to an absolute path.
+ * It also handles the conversion of the supplied argument to an absolute path, and skips a file that
+ * does not exist: .gitignore.local is personal, so a fresh clone, CI's included, has none.
  */
 const includeIgnoreFileHelper = (file) => {
   const __filename = fileURLToPath(import.meta.url)
   const __dirname = path.dirname(__filename)
-  const { ignores } = includeIgnoreFile(path.resolve(__dirname, file))
+  const filePath = path.resolve(__dirname, file)
+
+  if (!existsSync(filePath)) {
+    return {}
+  }
+
+  const { ignores } = includeIgnoreFile(filePath)
 
   return { ignores }
 }
