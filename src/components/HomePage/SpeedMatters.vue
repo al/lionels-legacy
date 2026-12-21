@@ -70,7 +70,8 @@
 /* stylelint-disable-next-line media-query-no-invalid */
 @media screen(lg) {
   #speed-matters-container {
-    background: linear-gradient(
+    background:
+      linear-gradient(
         to right,
         rgba(250 250 250 / 0%) 5%,
         rgba(250 250 250 / 100%) 50%,

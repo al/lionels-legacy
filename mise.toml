@@ -1,0 +1,62 @@
+# Tasks only. Tool versions are pinned in .tool-versions.
+#
+# Tasks are named `family:target[:variant]`. `lint` runs every `lint:<target>` task and `lint:fix`
+# runs every `lint:<target>:fix` task, so a new linter is added as a pair of tasks and to those two
+# lists. The recognised variant is `:fix`, which fixes what it can.
+
+[tasks.build]
+description = "Build, minify and prerender the site for production, into dist/"
+run = "pnpm exec vite build"
+
+[tasks.dev]
+description = "Serve the site for development, with hot reloading"
+run = "pnpm exec vite"
+
+[tasks.lint]
+depends = ["lint:css", "lint:format", "lint:js", "lint:spelling"]
+description = "Run every linter"
+
+[tasks."lint:fix"]
+depends = ["lint:css:fix", "lint:format:fix", "lint:js:fix"]
+description = "Run every linter, fixing what can be fixed automatically"
+
+[tasks."lint:css"]
+description = "Lint CSS, including the styles in Vue components"
+run = "pnpm exec stylelint --allow-empty-input --formatter verbose 'src/**/*.{css,scss,vue}'"
+
+[tasks."lint:css:fix"]
+description = "Lint CSS, fixing what can be fixed automatically"
+run = "pnpm exec stylelint --allow-empty-input --fix 'src/**/*.{css,scss,vue}'"
+
+# Prettier reads .gitignore and .prettierignore, but not .gitignore.local unless told to.
+[tasks."lint:format"]
+description = "Check formatting"
+run = "pnpm exec prettier --check --ignore-path .gitignore --ignore-path .gitignore.local --ignore-path .prettierignore --ignore-unknown ."
+
+[tasks."lint:format:fix"]
+description = "Fix formatting"
+run = "pnpm exec prettier --ignore-path .gitignore --ignore-path .gitignore.local --ignore-path .prettierignore --ignore-unknown --write ."
+
+[tasks."lint:js"]
+description = "Lint JavaScript, Vue, JSON, Markdown and YAML"
+run = "pnpm exec eslint ."
+
+[tasks."lint:js:fix"]
+description = "Lint JavaScript, Vue, JSON, Markdown and YAML, fixing what can be fixed automatically"
+run = "pnpm exec eslint --fix ."
+
+# cspell does not read .gitignore.local, so it is given what Git has not been told to ignore: the
+# tracked and untracked files, less those ignored by any means.
+[tasks."lint:spelling"]
+description = "Check spelling"
+run = "git ls-files --cached --others --exclude-standard | pnpm exec cspell --file-list stdin --no-must-find-files --no-progress"
+
+[tasks.preview]
+depends = ["build"]
+description = "Build the site for production and serve it locally"
+run = "pnpm exec vite preview"
+
+# Interactive, so not one of the `lint:fix` tasks.
+[tasks."spelling:ignore"]
+description = "Add unrecognised words to ignoreWords in cspell.config.yaml, one by one"
+run = "./sbin/cspell-i"

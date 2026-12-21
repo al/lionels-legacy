@@ -29,7 +29,7 @@ If your suggestion pertains to a security issue, and if open conversation on Git
 We welcome code contributions in the form of bug fixes, enhancements, and new features. Please follow these steps to ensure a smooth contribution process:
 
 - **Discuss your idea**: Before you start working on a significant change, please open an issue to discuss it. This helps to avoid duplicate efforts and ensure that your contribution aligns with the project's goals.
-- **Follow coding standards**: Ensure your code adheres to the existing code style. We use ESLint, Stylelint, Prettier and CSpell. Run `pnpm lint`, `pnpm format`, and `pnpm spelling` to check your code.
+- **Follow coding standards**: Ensure your code adheres to the existing code style. We use ESLint, Stylelint, Prettier and CSpell. Run `mise run lint` to check your code.
 - **Write tests**: If possible, write tests for your code to ensure it works correctly and doesn't break existing functionality.
 - **Document your code**: Update any relevant documentation as needed.
 

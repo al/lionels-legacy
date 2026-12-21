@@ -17,8 +17,10 @@ ignoreWords:
   - creativecommons
   - elif
   - esac
+  - esbuild
   - fontawesome
   - Fonticons
+  - gitmessage
   - Grantez
   - headlessui
   - inputmask
@@ -40,6 +42,7 @@ ignoreWords:
   - svgrepo
   - Unhead
   - unhead
+  - vite
   - vueuse
   - waivable
   - webform

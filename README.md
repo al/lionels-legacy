@@ -4,23 +4,27 @@
 
 ### Setup
 
-Register the shared Git configuration file ([.gitconfig](.gitconfig)):
+[mise](https://mise.jdx.dev/) manages the tools the project depends on, such as [Node](https://nodejs.org) and [pnpm](https://pnpm.io/). Their versions are pinned in [.tool-versions](.tool-versions), which is the only place a version is pinned. Install mise and activate it in your shell, as its [getting started guide](https://mise.jdx.dev/getting-started.html) describes. Then install the pinned tools:
+
+```sh
+mise install
+```
+
+Install the Node dependencies:
+
+```sh
+pnpm install
+```
+
+pnpm runs no install script that [pnpm-workspace.yaml](pnpm-workspace.yaml) does not allow by name. Puppeteer's, which downloads the Chromium used to prerender pages, is allowed.
+
+Register the shared Git configuration file ([.gitconfig](.gitconfig)), once per clone:
 
 ```sh
 git config --local include.path ../.gitconfig
 ```
 
-Install [PNPM](https://pnpm.io/installation):
-
-```sh
-curl -fsSL https://get.pnpm.io/install.sh | sh -
-```
-
-Install Node dependencies, including the requisite version of Node if necessary (defined in [.npmrc](.npmrc)):
-
-```sh
-pnpm install
-```
+It sets the commit message template, and enables a personal `.gitignore.local` file, which is not version controlled.
 
 #### Environment
 
@@ -32,95 +36,51 @@ When adding a dependency upon a new environment variable, be sure to update the 
 
 Any environment variable whose name is prefixed with `VITE_` will be exposed to the Vite processed code.
 
-### Compile and Start a Development Server with Hot-Reloading
+### Tasks
+
+The commands that people, Git hooks and CI all need are [mise tasks](https://mise.jdx.dev/tasks/), defined in [mise.toml](mise.toml). A task runs with the pinned tools on `PATH`, whether or not mise is activated in your shell. List them with:
 
 ```sh
-pnpm dev
+mise tasks
 ```
-
-### Compile, Minify and Prerender for Production
 
 ```sh
-pnpm build
+mise run dev      # Serve the site for development, with hot reloading.
+mise run build    # Build, minify and prerender the site for production, into dist/.
+mise run preview  # Build the site for production and serve it locally.
 ```
 
-### Locally Preview Latest Production Build
+### Deploy (to [GitHub Pages](https://pages.github.com/))
+
+Push to the `main` branch to trigger a deployment to GitHub Pages via a [GitHub Actions workflow](.github/workflows/deploy.yml). It can also be run by hand from the Actions tab, for any branch, tag or commit.
+
+### Linting
 
 ```sh
-pnpm preview
+mise run lint      # Check.
+mise run lint:fix  # Fix what can be fixed automatically.
 ```
 
-Be sure to run `pnpm build` first.
+Each linter is also a task of its own, such as `mise run lint:js` or `mise run lint:css:fix`:
 
-### Deploy (to [Github Pages](https://pages.github.com/))
+- JavaScript, Vue, JSON, Markdown and YAML are linted by [ESLint](https://eslint.org/) (`lint:js`).
+- CSS, including the styles in Vue components, is linted by [Stylelint](https://stylelint.io/) (`lint:css`).
+- Formatting is checked by [Prettier](https://prettier.io/) (`lint:format`).
+- Spelling is checked by [CSpell](https://cspell.org/) (`lint:spelling`). It cannot fix anything by itself, but `mise run spelling:ignore` launches an [interactive script](sbin/cspell-i) that adds unrecognised words to the list of `ignoreWords` in [cspell.config.yaml](cspell.config.yaml).
 
-Push to `main` branch to trigger a deployment to Github Pages via a [Github Action/workflow](.github/workflows/deploy.yml):
+### Commits
 
-```sh
-git push origin main
-```
+Commit messages must conform to the [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) specification, which [commitlint](https://commitlint.js.org/) enforces. The permitted types are defined in [.commitlintrc.yaml](.commitlintrc.yaml) and explained in the commit message template, [.gitmessage](.gitmessage).
 
-To deploy manually (not recommended):
+Branch names are checked by [branch-name-lint](https://github.com/barzik/branch-name-lint) (actually [a fork](https://github.com/al/branch-name-lint/tree/integration/error-handling-issues) that we currently maintain). See [.branch-name-lint.json](.branch-name-lint.json) for details.
 
-```sh
-pnpm deploy
-```
+### Git Hooks
 
-### Lint with [ESLint](https://eslint.org/) and [Stylelint](https://stylelint.io/)
-
-```sh
-pnpm lint
-```
-
-Or fix lints:
-
-```sh
-pnpm lint:fix
-```
-
-For more targetted linting, the following are also available:
-
-```sh
-pnpm lint:js
-pnpm lint:js:fix
-pnpm lint:css
-pnpm lint:css:fix
-```
-
-### Format with [Prettier](https://prettier.io/)
-
-```sh
-pnpm format
-```
-
-Or fix formatting issues:
-
-```sh
-pnpm format:fix
-```
-
-### Spellcheck with [CSpell](https://cspell.org/)
-
-```sh
-pnpm spelling
-```
-
-Or launch an [interactive script](sbin/cspell-i) to add unrecognised words to the list of `ignoreWords` in [cspell.config.yaml](cspell.config.yaml):
-
-```sh
-pnpm spelling:fix
-```
-
-### Other Notable Tools
-
-- Git hooks are managed by [Husky](https://typicode.github.io/husky/).
-- Commit message linting is provided by [commitlint](https://github.com/conventional-changelog/commitlint?tab=readme-ov-file). Messages should conform to the [Conventional Commit](https://www.conventionalcommits.org/en/v1.0.0/) specification. See [.commitlintrc.yaml](.commitlintrc.yaml) for details.
-- Git branch name linting is provided by [branch-name-lint](https://github.com/barzik/branch-name-lint) (actually we use [a fork](https://github.com/al/branch-name-lint/tree/integration/error-handling-issues) that we currently maintain). See [.branch-name-lint.json](.branch-name-lint.json) for details.
-- [lint-staged](https://github.com/lint-staged/lint-staged) ensures that pre-commit checks (linting, formatting, and spell checking) are only run on staged files.
+Git hooks are managed by [Husky](https://typicode.github.io/husky/), and installed by `pnpm install`. [lint-staged](https://github.com/lint-staged/lint-staged) ensures that pre-commit checks (linting, formatting, and spell checking) are only run on staged files. The `commit-msg` hook validates the commit message, and the `pre-push` hook checks the branch name.
 
 ## Troubleshooting
 
-### `pnpm build` hangs or Chromium segfaults during prerendering on OSX
+### `mise run build` hangs or Chromium segfaults during prerendering on OSX
 
 Page prerendering is provided by [vite-plugin-prerender](https://github.com/Rudeus3Greyrat/vite-plugin-prerender), which itself relies upon [puppeteer](https://github.com/puppeteer/puppeteer/).
 
@@ -129,7 +89,7 @@ Page prerendering is provided by [vite-plugin-prerender](https://github.com/Rude
 If necessary run:
 
 ```sh
-pnpm node node_modules/puppeteer/install.mjs
+node node_modules/puppeteer/install.mjs
 ```
 
 This should install a suitable version of Chromium, under ~/.cache/puppeteer/chrome/ by default. Verify that it works by launching it, e.g.

@@ -15,6 +15,7 @@
     "@commitlint/cli": "^19.6.1",
     "@commitlint/config-conventional": "^19.6.0",
     "@eslint/compat": "^1.1.1",
+    "@eslint/js": "^8.57.1",
     "@tailwindcss/forms": "^0.5.9",
     "@unhead/addons": "^1.11.18",
     "@vitejs/plugin-vue": "^5.2.1",
@@ -35,6 +36,7 @@
     "husky": "^9.1.7",
     "lint-staged": "^15.4.3",
     "postcss": "^8.5.3",
+    "postcss-html": "^1.8.1",
     "prettier": "^3.5.1",
     "prettier-plugin-organize-attributes": "^1.0.0",
     "prettier-plugin-organize-imports": "^4.1.0",
@@ -50,25 +52,10 @@
     "vue-tsc": "^2.2.2"
   },
   "name": "lionels-legacy",
-  "packageManager": "pnpm@9.3.0",
+  "packageManager": "pnpm@12.30.1",
   "private": true,
   "scripts": {
-    "build": "vite build",
-    "dev": "vite",
-    "format": "prettier --check --ignore-unknown .",
-    "format:fix": "prettier --ignore-unknown --write .",
-    "lint:branch": "branch-name-lint .branch-name-lint.json",
-    "lint:css": "stylelint --allow-empty-input --formatter verbose src/**/*.{css,scss,vue}",
-    "lint:css:fix": "stylelint --allow-empty-input --fix src/**/*.{css,scss,vue}",
-    "lint:js": "eslint .",
-    "lint:js:fix": "eslint --fix .",
-    "lint": "pnpm run lint:js .; pnpm run lint:css",
-    "lint:fix": "pnpm run lint:js:fix .; pnpm run lint:css:fix",
-    "predeploy": "pnpm build",
-    "prepare": "husky",
-    "preview": "vite preview",
-    "spelling": "cspell .",
-    "spelling:fix": "./sbin/cspell-i"
+    "prepare": "husky"
   },
   "type": "module",
   "version": "0.0.0"
