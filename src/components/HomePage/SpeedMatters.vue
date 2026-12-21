@@ -73,11 +73,11 @@
     background:
       linear-gradient(
         to right,
-        rgba(250 250 250 / 0%) 5%,
-        rgba(250 250 250 / 100%) 50%,
-        rgba(255 255 255 / 100%) 100%
+        rgb(250 250 250 / 0%) 5%,
+        rgb(250 250 250 / 100%) 50%,
+        rgb(255 255 255 / 100%) 100%
       ),
-      linear-gradient(to right, rgba(0 0 0 / 50%) 50%, rgba(0 0 0 / 0%) 100%),
+      linear-gradient(to right, rgb(0 0 0 / 50%) 50%, rgb(0 0 0 / 0%) 100%),
       url('@/assets/images/greenlane.jpg');
     background-position: left;
     background-size: auto 100%;

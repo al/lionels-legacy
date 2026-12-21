@@ -1,11 +1,3 @@
-overrides:
-  # stylelint-config-recommended-vue accepts any stylelint-config-recommended from 6 onwards, so it
-  # resolves to the latest, which needs a newer stylelint than ours. 17 is the last major for
-  # stylelint 16.
-  stylelint-config-recommended-vue>stylelint-config-recommended: ^17.0.0
-  # Likewise stylelint-config-html, whose 2 needs postcss-html 2, where stylelint-config-recommended-vue
-  # needs 1.
-  stylelint-config-recommended-vue>stylelint-config-html: ^1.1.0
 # pnpm asks before a dependency may run a build script or provide skills to AI agents.
 permissions:
   # Ships skills for working with Unhead, which this project does not need.
