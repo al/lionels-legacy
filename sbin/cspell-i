@@ -28,7 +28,10 @@ trap on_error ERR INT
 
 cp "${CONFIG}" "${TMP_BACKUP}"
 yq -i '.ignoreWords = []' "${CONFIG}"
-pnpm exec cspell lint "${PROJECT_DIR}" --no-exit-code --no-progress -u --words-only > "${TMP_FILE}"
+# The files Git has not been told to ignore, as in the lint:spelling task, so that files ignored only
+# by .gitignore.local are left out.
+git -C "${PROJECT_DIR}" ls-files --cached --others --exclude-standard | \
+  (cd "${PROJECT_DIR}" && pnpm exec cspell lint --file-list stdin --no-must-find-files --no-exit-code --no-progress -u --words-only) > "${TMP_FILE}"
 cp "${TMP_BACKUP}" "${CONFIG}"
 
 trap - ERR INT

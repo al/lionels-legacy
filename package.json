@@ -9,8 +9,8 @@
     "vue-router": "^4.5.0"
   },
   "devDependencies": {
-    "@commitlint/cli": "^19.6.1",
-    "@commitlint/config-conventional": "^19.6.0",
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
     "@eslint/compat": "^2.1.1",
     "@eslint/js": "^10.0.1",
     "@eslint/markdown": "^9.1.0",
@@ -18,7 +18,7 @@
     "@vitejs/plugin-vue": "^6.1.2",
     "autoprefixer": "^10.4.20",
     "branch-name-lint": "https://codeload.github.com/al/branch-name-lint/tar.gz/integration/error-handling-issues",
-    "cspell": "^8.17.3",
+    "cspell": "^10.7.0",
     "eslint": "^10.17.0",
     "eslint-config-prettier": "^10.2.0",
     "eslint-plugin-json": "^5.0.0",
