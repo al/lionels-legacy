@@ -22,7 +22,7 @@ If you have an idea for an enhancement or a new feature, please create an issue 
 - A detailed description of the enhancement, including the benefits and any potential drawbacks.
 - Any relevant code snippets or mockups that can help illustrate your suggestion.
 
-If your suggestion pertains to a security issue, and if open conversation on Github Issues could result in the leakage of data or otherwise put the project or application at greater risk, please email [info@lionelslegacyjersey.com](mailto:info@lionelslegacyjersey.com) directly and include the word "SECURITY" in the subject line. See our Security Policy for more.
+If your suggestion pertains to a security issue, and if open conversation on Github Issues could result in the leakage of data or otherwise put the project or application at greater risk, please email [info@lionelslegacy.com](mailto:info@lionelslegacy.com) directly and include the word "SECURITY" in the subject line. See our Security Policy for more.
 
 ### Contributing Code
 
