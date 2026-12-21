@@ -27,12 +27,15 @@ ignoreWords:
   - inputmask
   - JSPCA
   - JSPCA's
+  - katex
   - lionels
   - lionelslegacyjersey
   - Lucida
   - Mansalva
+  - micromark
   - mktemp
   - nojekyll
+  - pmpm
   - predeploy
   - Prerender
   - prerender
