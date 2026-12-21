@@ -1,29 +1,29 @@
 import '/src/assets/stylesheets/index.css'
 
 import { createGtm } from '@gtm-support/vue-gtm'
-import { InferSeoMetaPlugin } from '@unhead/addons'
-import { createHead } from '@unhead/vue'
-import { createApp } from 'vue'
+import { InferSeoMetaPlugin, TemplateParamsPlugin } from '@unhead/vue/plugins'
+import { ViteSSG } from 'vite-ssg'
 import App from './App.vue'
-import router from './router'
+import { restoreRedirectPath, routes, scrollBehavior } from './router'
 
-const app = createApp(App)
+// vite-ssg renders each route to HTML at build time, and in the browser mounts the app as usual.
+export const createApp = ViteSSG(App, { routes, scrollBehavior }, ({ app, head, router }) => {
+  head.use(InferSeoMetaPlugin())
+  head.use(TemplateParamsPlugin)
 
-const head = createHead({
-  plugins: [InferSeoMetaPlugin()],
+  if (import.meta.env.SSR) {
+    return
+  }
+
+  restoreRedirectPath(router)
+
+  const gtmId = import.meta.env.VITE_GTM_ID
+  if (gtmId) {
+    app.use(
+      createGtm({
+        id: gtmId,
+        vueRouter: router,
+      })
+    )
+  }
 })
-
-app.use(head)
-app.use(router)
-
-const gtmId = import.meta.env.VITE_GTM_ID
-if (gtmId) {
-  app.use(
-    createGtm({
-      id: gtmId,
-      vueRouter: router,
-    })
-  )
-}
-
-app.mount('#app')

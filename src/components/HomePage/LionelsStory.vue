@@ -14,13 +14,13 @@
           <div class="absolute left-8 top-3 w-64 rotate-12">
             <PolaroidImage
               alt="Picture of Lionel"
-              src="assets/images/lionel-3.jpg"
+              :src="lionel3"
             />
           </div>
           <div class="absolute left-[8rem] top-[14rem] w-64 -rotate-3">
             <PolaroidImage
               alt="Picture of Lionel"
-              src="assets/images/lionel-4.jpg"
+              :src="lionel4"
               text="May 2024"
               text-class="ml-[15%] rotate-2"
             />
@@ -28,7 +28,7 @@
           <div class="absolute left-[16rem] top-10 w-64 rotate-[-22deg]">
             <PolaroidImage
               alt="Picture of Lionel and Monty"
-              src="assets/images/lionel-2.jpg"
+              :src="lionel2"
               text="Lionel with Monty"
               text-class="-rotate-3"
             />
@@ -69,12 +69,9 @@
   </div>
 </template>
 
-<script>
+<script setup>
+import lionel2 from '@/assets/images/lionel-2.jpg'
+import lionel3 from '@/assets/images/lionel-3.jpg'
+import lionel4 from '@/assets/images/lionel-4.jpg'
 import PolaroidImage from '../PolaroidImage.vue'
-
-export default {
-  components: {
-    PolaroidImage,
-  },
-}
 </script>

@@ -16,7 +16,7 @@ Install the Node dependencies:
 pnpm install
 ```
 
-pnpm runs no install script that [pnpm-workspace.yaml](pnpm-workspace.yaml) does not allow by name. Puppeteer's, which downloads the Chromium used to prerender pages, is allowed.
+pnpm runs no install script that [pnpm-workspace.yaml](pnpm-workspace.yaml) does not allow by name. None is needed.
 
 Register the shared Git configuration file ([.gitconfig](.gitconfig)), once per clone:
 
@@ -49,6 +49,10 @@ When adding a dependency upon a new environment variable, be sure to update the 
 
 Any environment variable whose name is prefixed with `VITE_` will be exposed to the Vite processed code.
 
+### Prerendering
+
+[vite-ssg](https://github.com/antfu-collective/vite-ssg) renders each page to HTML at build time, with Vue's server renderer, so that search engines and link previews see the content and the page's metadata. In the browser the app then mounts as usual. Code that renders a page therefore also runs in Node, where there is no `window` or `document`: use them only in `onMounted` or behind `!import.meta.env.SSR`, and import assets rather than building their URLs at runtime.
+
 ### Tasks
 
 The commands that people, Git hooks and CI all need are [mise tasks](https://mise.jdx.dev/tasks/), defined in [mise.toml](mise.toml). A task runs with the pinned tools on `PATH`, whether or not mise is activated in your shell. List them with:
@@ -59,7 +63,7 @@ mise tasks
 
 ```sh
 mise run dev      # Serve the site for development, with hot reloading.
-mise run build    # Build, minify and prerender the site for production, into dist/.
+mise run build    # Build the site for production, into dist/, with each page prerendered.
 mise run preview  # Build the site for production and serve it locally.
 ```
 
@@ -99,27 +103,3 @@ Git hooks are managed by [hk](https://hk.jdx.dev/), which mise installs at the v
 - The `prepare-commit-msg` hook appends the [.gitmessage](.gitmessage) template to the message when Git is not already showing it: on a reword, amend, squash and so on.
 - The `pre-push` hook checks the name of the branch being pushed, and refuses a push from `main`.
 - To skip the checks for one command, use Git's own `--no-verify`. `HK=0` disables every hk hook, and is for when hk cannot run at all.
-
-## Troubleshooting
-
-### `mise run build` hangs or Chromium segfaults during prerendering on OSX
-
-Page prerendering is provided by [vite-plugin-prerender](https://github.com/Rudeus3Greyrat/vite-plugin-prerender), which itself relies upon [puppeteer](https://github.com/puppeteer/puppeteer/).
-
-[puppeteer](https://github.com/puppeteer/puppeteer/) installs x86 versions of Chromium even when running on Apple Silicon/ARM64 chips.
-
-If necessary run:
-
-```sh
-node node_modules/puppeteer/install.mjs
-```
-
-This should install a suitable version of Chromium, under ~/.cache/puppeteer/chrome/ by default. Verify that it works by launching it, e.g.
-
-```sh
-open '~/.cache/puppeteer/chrome/mac_arm-126.0.6478.182/chrome-mac-arm64/Google Chrome for Testing.app'
-```
-
-To instruct the build process to use this version of Chromium (or some other one that you have installed manually), set the `PUPPETEER_EXECUTABLE_PATH` variable path.
-
-Use of an environment file is recommended. Remember that even when running locally, the build environment will most likely be set to `production`, so you should create/modify the .env.production.local file.

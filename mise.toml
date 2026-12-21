@@ -6,7 +6,7 @@
 
 [tasks.build]
 description = "Build, minify and prerender the site for production, into dist/"
-run = "pnpm exec vite build"
+run = "pnpm exec vite-ssg build"
 
 [tasks.dev]
 description = "Serve the site for development, with hot reloading"
